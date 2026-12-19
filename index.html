@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mike Chen — Software Engineer</title>
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch {}
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1eee8;
+      --paper: #fffdf8;
+      --ink: #25231f;
+      --muted: #57534d;
+      --line: #d5cfc4;
+      --accent: #993a24;
+      --shadow: 0 12px 36px #33261912;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #181714;
+      --paper: #24221e;
+      --ink: #f5efe5;
+      --muted: #c6bfb3;
+      --line: #514b42;
+      --accent: #ffab91;
+      --shadow: 0 12px 36px #0004;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 56px);
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    body, main, button { transition: background-color .2s, color .2s, border-color .2s; }
+    main {
+      width: min(100%, 760px);
+      min-width: 0;
+      padding: clamp(22px, 5vw, 48px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 3px;
+      box-shadow: var(--shadow);
+    }
+    .toolbar, .contact-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+    .toolbar { justify-content: flex-end; margin-bottom: 16px; }
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 12px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-button { display: grid; place-items: center; width: 44px; padding: 8px; }
+    .theme-button svg {
+      width: 22px; height: 22px; fill: none; stroke: currentColor;
+      stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+    }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font: 500 clamp(42px, 8vw, 68px)/1.04 Georgia, "Times New Roman", serif;
+      letter-spacing: -.045em;
+    }
+    .role { color: var(--accent); font-weight: 650; margin-top: 8px; }
+    .tagline { color: var(--muted); margin-top: 16px; max-width: 58ch; }
+    .contact-links { margin-top: 20px; }
+    .contact-links a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px;
+      color: var(--ink); text-decoration: none;
+    }
+    .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-status { color: var(--accent); font-weight: 600; }
+    section { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 22px; }
+    h2 {
+      font: 500 25px/1.25 Georgia, "Times New Roman", serif;
+      margin-bottom: 12px;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .skills li + li::before { content: "·"; color: var(--muted); margin-right: 8px; }
+    .repositories { list-style: none; margin: 0; padding: 0; }
+    .repo { padding: 14px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+    .repo:first-child { padding-top: 2px; }
+    .repo:last-child { border-bottom: 0; padding-bottom: 0; }
+    .repo a { font-weight: 650; }
+    .repo p { color: var(--muted); margin-top: 3px; }
+    .repo-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+    .repo .peak { color: var(--accent); font-size: 14px; font-weight: 600; }
+    .language { display: block; color: var(--muted); font-size: 14px; margin-top: 5px; }
+    .status { color: var(--muted); }
+    .retry { margin-top: 10px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 480px) {
+      body { padding: 12px; place-items: start center; }
+      main { padding: 20px 16px; }
+      .toolbar { margin-bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="toolbar">
+      <button class="theme-button" id="theme" type="button" aria-label="Switch to dark theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+      </button>
+    </div>
+    <header>
+      <h1>Mike Chen</h1>
+      <p class="role">Software Engineer</p>
+      <p class="tagline">Backend developer building APIs with Django REST Framework and Firebase. UC Santa Cruz CS '26.</p>
+      <nav class="contact-links" aria-label="Contact and profiles">
+        <a href="https://github.com/mikechen04">GitHub</a>
+        <a href="https://www.linkedin.com/in/mikechen04">LinkedIn</a>
+        <button id="copy-email" type="button">Email</button>
+        <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+      </nav>
+    </header>
+    <section aria-labelledby="skills-title">
+      <h2 id="skills-title">Top Skills</h2>
+      <ul class="skills"><li>Python</li><li>Django REST Framework</li><li>AI Coding</li></ul>
+    </section>
+    <section aria-labelledby="repos-title">
+      <h2 id="repos-title">Featured Repositories</h2>
+      <ul class="repositories">
+        <li class="repo">
+          <div class="repo-heading">
+            <a href="https://github.com/mikechen04/osufriendfinder">osufriendfinder</a>
+            <span class="peak">4,000 peak users</span>
+          </div>
+          <p>Helps osu! players find and connect with friends.</p>
+        </li>
+        <li class="repo">
+          <div class="repo-heading">
+            <a href="https://github.com/mikechen04/osu-krillion">osu-krillion</a>
+            <span class="peak">160 peak users</span>
+          </div>
+          <p>An osu! trivia website with daily quizzes.</p>
+        </li>
+        <li class="repo">
+          <div class="repo-heading">
+            <a href="https://github.com/mikechen04/bba-statistics">bba-statistics</a>
+            <span class="peak">200 current users</span>
+          </div>
+          <p>A discord bot which retrieves stats from the MCCI API for the bba gamemode.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme');
+    const themeIcon = document.getElementById('theme-icon');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let explicitTheme = false;
+    try { explicitTheme = ['light', 'dark'].includes(localStorage.getItem('profile-theme')); } catch {}
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      const next = theme === 'dark' ? 'light' : 'dark';
+      themeIcon.innerHTML = theme === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/>'
+        : '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';
+      themeButton.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+    }
+    applyTheme(root.dataset.theme);
+    themeButton.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      explicitTheme = true;
+      try { localStorage.setItem('profile-theme', theme); } catch {}
+      applyTheme(theme);
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!explicitTheme) applyTheme(event.matches ? 'dark' : 'light');
+    });
+
+    const emailButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+    const email = 'mike@example.com';
+    let copyTimer;
+    emailButton.addEventListener('click', async () => {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = email;
+        field.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.append(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch {}
+        field.remove();
+        emailButton.focus();
+      }
+      clearTimeout(copyTimer);
+      copyStatus.textContent = copied ? 'Copied!' : 'Could not copy email.';
+      copyTimer = setTimeout(() => { copyStatus.textContent = ''; }, 2500);
+    });
+
+  </script>
+</body>
+</html>
+
